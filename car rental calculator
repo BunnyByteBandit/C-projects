@@ -1,0 +1,60 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+class RentalCar {
+   public:
+      RentalCar();
+      void SetMileage(int rentalCarMileage);
+		void SetGasTank(int rentalCarGasTank);
+		void SetRenter(string rentalCarRenter);
+      void Print();
+
+   private:
+      int mileage;
+		int gasTank;
+		string renter;
+};
+
+RentalCar::RentalCar() {
+   mileage = 0;
+   gasTank = 0;
+   renter = "none";
+}
+
+void RentalCar::SetMileage(int rentalCarMileage) {
+	mileage = rentalCarMileage;
+}
+
+void RentalCar::SetGasTank(int rentalCarGasTank) {
+	gasTank = rentalCarGasTank;
+}
+
+void RentalCar::SetRenter(string rentalCarRenter) {
+	renter = rentalCarRenter;
+}
+
+void RentalCar::Print() {
+   cout << "Mileage: " << mileage << ", Gas tank: " << gasTank << ", Renter: " << renter << endl;
+}
+
+int main() {
+   int newMileage;
+	int newGasTank;
+	string newRenter;
+   RentalCar myRentalCar;
+
+   myRentalCar.Print();
+   
+   cin >> newMileage;
+	cin >> newGasTank;
+	cin >> newRenter;
+
+   myRentalCar.SetMileage(newMileage);
+	myRentalCar.SetGasTank(newGasTank);
+	myRentalCar.SetRenter(newRenter);
+
+   myRentalCar.Print();
+
+   return 0;
+}
